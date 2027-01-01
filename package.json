@@ -18,11 +18,13 @@
   "license": "MIT",
   "main": "mp4-video-player.js",
   "scripts": {
-    "lint": "eslint './**/*.{html,js}' -o ./report/eslint.html -f html",
+    "lint": "eslint './**/*.{html,js,mjs}'",
+    "lint:report": "npm run lint -- -o ./report/eslint.html -f html",
     "semantic-release": "semantic-release",
-    "start": "polymer serve",
-    "test": "polymer test -l chrome",
-    "build": "polymer build"
+    "start": "wds --node-resolve --watch --open /demo/",
+    "test": "wtr",
+    "test:browsers": "wtr --config web-test-runner.browsers.config.mjs",
+    "build": "rollup -c"
   },
   "dependencies": {
     "@polymer/iron-icon": "^3.0.0",
@@ -33,21 +35,23 @@
   "devDependencies": {
     "@commitlint/cli": "^13.1.0",
     "@commitlint/config-conventional": "^13.1.0",
+    "@open-wc/testing": "^5.0.0",
     "@polymer/iron-component-page": "^4.0.0",
     "@polymer/iron-demo-helpers": "^3.0.0-pre.19",
-    "@polymer/test-fixture": "^4.0.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@web/dev-server": "^1.0.2",
+    "@web/rollup-plugin-html": "^4.0.1",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-playwright": "^1.0.2",
     "@webcomponents/webcomponentsjs": "^2.0.0",
-    "chai": "^4.2.0",
-    "eslint": "^6.8.0",
-    "eslint-config-airbnb-base": "^14.1.0",
-    "eslint-plugin-html": "^6.0.1",
-    "eslint-plugin-import": "^2.20.2",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-html": "^8.2.1",
+    "eslint-plugin-import": "^2.32.0",
     "husky": "^4.3.8",
-    "mocha": "^5.2.0",
-    "polymer-cli": "^1.9.11",
-    "semantic-release": "^17.0.8",
-    "sinon": "^9.0.1",
-    "wct-mocha": "^1.0.0"
+    "rollup": "^5.2.1",
+    "semantic-release": "^25.0.9",
+    "sinon": "^22.1.0"
   },
   "publishConfig": {
     "access": "public"

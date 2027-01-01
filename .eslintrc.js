@@ -1,4 +1,5 @@
 module.exports = {
+  root: true,
   env: {
     browser: true,
     es6: true,
@@ -6,23 +7,15 @@ module.exports = {
     mocha: true
   },
   extends: 'airbnb-base',
-  globals: {
-    assert: true,
-    expect: true,
-    fixture: true,
-    flush: true,
-    sinon: true,
-    WCT: true
-  },
   plugins: ['html'],
   parserOptions: {
     ecmaVersion: 2018,
     sourceType: 'module'
   },
   rules: {
-    'import/no-extraneous-dependencies': ['error', { 'devDependencies': ['./demo/index.html'] }],
+    'import/no-extraneous-dependencies': ['error', { devDependencies: ['./demo/index.html', './test/**', './*.config.mjs'] }],
     'comma-dangle': ['error', 'never'],
-    'no-underscore-dangle': ['error', { 'allowAfterThis': true }],
+    'no-underscore-dangle': ['error', { allowAfterThis: true }],
     'class-methods-use-this': 'off',
     'max-len': 'off',
     'no-undef': 'off'

@@ -2,7 +2,10 @@
 .eslintrc.js
 .eslintignore
 .gitignore
-.travis.yml
+.github/
+.nvmrc
+*.config.mjs
+build/
 vercel.json
 demo/
 test/
