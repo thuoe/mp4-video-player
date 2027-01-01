@@ -13,6 +13,11 @@ jobs:
     name: Lint, test and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    container:
+      # Includes the browsers and the system packages they need. The version
+      # must match `playwright` in package-lock.json.
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,7 +26,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Check that the Playwright image matches package-lock.json
+        run: |
+          version=$(node -p "require('playwright/package.json').version")
+          if ! grep -q "image: mcr.microsoft.com/playwright:v$version-" .github/workflows/ci.yml; then
+            echo "::error file=.github/workflows/ci.yml::Playwright is $version in package-lock.json. Update the container image to match."
+            exit 1
+          fi
       - run: npm run test:browsers
       - run: npm run build
 
