@@ -6,8 +6,8 @@
   <a href="https://www.npmjs.com/package/@thuoe/mp4-video-player">
     <img alt="npm (scoped with tag)" src="https://img.shields.io/npm/v/@thuoe/mp4-video-player/latest">
   </a>
-  <a href="https://travis-ci.com/thuoe/mp4-video-player">
-    <img src="https://travis-ci.com/thuoe/mp4-video-player.svg?branch=master" alt="Build Status on mp4-video-player" />
+  <a href="https://github.com/thuoe/mp4-video-player/actions/workflows/ci.yml">
+    <img src="https://github.com/thuoe/mp4-video-player/actions/workflows/ci.yml/badge.svg?branch=master" alt="Build Status on mp4-video-player" />
   </a>
   <a href="https://www.npmjs.com/package/@thuoe/mp4-video-player">
     <img alt="npm" src="https://img.shields.io/npm/dm/@thuoe/mp4-video-player">
@@ -39,21 +39,31 @@ class SampleElement extends PolymerElement {
 customElements.define('sample-element', SampleElement);
 ```
 
+## Development
+
+Use the [Node.js](https://nodejs.org) version in `.nvmrc` (run `nvm use` if you have nvm), then run `npm install`.
+
 ## Running Demo
 
 ```
 $ npm start
 ```
-This involves using the Polymer CLI  command `polymer serve`. 
 
-First, make sure you have the [Polymer CLI](https://www.npmjs.com/package/polymer-cli) and npm (packaged with [Node.js](https://nodejs.org)) installed. Run `npm install` to install the element's dependencies. This development server will transpile ES6 code to ES5 using [Babel](https://babeljs.io/) during runtime.
+This serves the repository with [Web Dev Server](https://modern-web.dev/docs/dev-server/overview/) and opens the demo page at `http://localhost:8000/demo/`. The page reloads when you change a file.
 
-The live demo page will be available to view via `http://127.0.0.1:8081/components/@thuoe/mp4-video-player/`
+Run `npm run build` to bundle the demo page into `build/`.
 
 ## Running Tests
 
 ```
 $ npm test
+```
+
+This runs the tests in your installed copy of Chrome. To run them in Chromium, Firefox and WebKit, as CI does:
+
+```
+$ npx playwright install
+$ npm run test:browsers
 ```
 
 ## Running ESLint
