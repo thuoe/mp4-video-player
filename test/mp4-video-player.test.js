@@ -45,7 +45,7 @@ setup(async () => {
       loop
       poster="../player-screenshot.png"
       src="../assets/sample.mp4"
-      skipBy=10
+      skip-by="10"
       timeline-preview>
     </mp4-video-player>
   `);
@@ -76,8 +76,7 @@ suite('player props', () => {
 
   test('skipBy prop can be set', () => {
     const { skipBy } = player;
-    expect(skipBy).not.to.be.undefined;
-    expect(skipBy).to.be.an('number');
+    expect(skipBy).to.equal(10);
   });
 
   test('timelinePreview prop can be set', () => {
